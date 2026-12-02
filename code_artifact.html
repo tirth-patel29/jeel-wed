@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700;800&family=Rasa:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700;800&family=Rasa:wght@500;600;700&family=Shrikhand&display=swap"
         rel="stylesheet">
 
     <!-- Tailwind CSS -->
@@ -46,6 +46,7 @@
                         serifGu: ['"Noto Serif Gujarati"', 'serif'],
                         rasa: ['"Rasa"', 'serif'],
                         sansGu: ['"Hind Vadodara"', 'sans-serif'],
+                        shrikhand: ['"Shrikhand"', '"Rasa"', 'serif'],
                     }
                 }
             }
@@ -226,6 +227,17 @@
             animation: diyaGlow 2.8s ease-in-out infinite;
         }
 
+        /* 3D Royal Parrot Gentle Sway */
+        @keyframes parrotSway {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(-1.5deg); }
+        }
+        .parrot-3d {
+            animation: parrotSway 3.6s ease-in-out infinite;
+            filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5));
+            transform-origin: bottom center;
+        }
+
         /* Floating Heart Emojis around Ashirwad Button */
         @keyframes floatHeartUp {
             0% {
@@ -345,39 +357,107 @@
             </svg>
         </div>
 
-        <div class="royal-grain-card relative max-w-md w-full text-center rounded-3xl p-8 sm:p-10">
+        <div class="royal-grain-card relative max-w-lg sm:max-w-xl w-full min-h-[72vh] sm:min-h-[75vh] flex flex-col items-center justify-between text-center rounded-3xl px-7 py-11 sm:px-12 sm:py-14">
+            <!-- 3D Shaded Royal Gujarati Parrot (પોપટ) Perched inside Top-Right -->
+            <div class="parrot-3d pointer-events-none absolute top-3 right-3 sm:top-5 sm:right-5 w-20 h-24 sm:w-24 sm:h-28 z-10" aria-hidden="true">
+                <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <defs>
+                        <radialGradient id="pBody" cx="38%" cy="32%" r="68%">
+                            <stop offset="0%" stop-color="#86EFAC"/>
+                            <stop offset="45%" stop-color="#22C55E"/>
+                            <stop offset="85%" stop-color="#15803D"/>
+                            <stop offset="100%" stop-color="#052E16"/>
+                        </radialGradient>
+                        <radialGradient id="pWing" cx="30%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#4ADE80"/>
+                            <stop offset="55%" stop-color="#16A34A"/>
+                            <stop offset="100%" stop-color="#14532D"/>
+                        </radialGradient>
+                        <linearGradient id="pBeak" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FCA5A5"/>
+                            <stop offset="45%" stop-color="#EF4444"/>
+                            <stop offset="100%" stop-color="#7F1D1D"/>
+                        </linearGradient>
+                        <linearGradient id="pTail" x1="0" y1="0" x2="0.4" y2="1">
+                            <stop offset="0%" stop-color="#22C55E"/>
+                            <stop offset="60%" stop-color="#0EA5E9"/>
+                            <stop offset="100%" stop-color="#1E3A8A"/>
+                        </linearGradient>
+                        <linearGradient id="pBranch" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#92400E"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Golden Perch Branch -->
+                    <path d="M18 106 Q62 96 108 104" stroke="url(#pBranch)" stroke-width="5" stroke-linecap="round"/>
+                    <ellipse cx="96" cy="94" rx="7" ry="3.5" transform="rotate(-25 96 94)" fill="#D4AF37"/>
+                    <ellipse cx="26" cy="112" rx="6" ry="3" transform="rotate(20 26 112)" fill="#F0C75E"/>
+                    <!-- Long 3D Tail Feathers -->
+                    <path d="M62 88 Q82 115 98 136 Q82 128 68 108 Z" fill="url(#pTail)"/>
+                    <path d="M56 90 Q72 118 85 135 Q70 124 58 102 Z" fill="#15803D" opacity="0.85"/>
+                    <!-- Main 3D Rounded Body -->
+                    <path d="M44 36 C28 46 28 74 44 92 C54 102 68 96 72 80 C76 60 66 36 44 36 Z" fill="url(#pBody)"/>
+                    <!-- Specular Chest Highlight for 3D Volume -->
+                    <ellipse cx="42" cy="64" rx="7" ry="15" transform="rotate(-12 42 64)" fill="#DCFCE7" opacity="0.32"/>
+                    <!-- Layered 3D Wing -->
+                    <path d="M50 48 C68 50 76 74 68 92 C58 88 48 72 50 48 Z" fill="url(#pWing)"/>
+                    <path d="M54 55 Q65 66 64 82" stroke="#BBF7D0" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                    <!-- Rose-Ringed Neck Collar (Traditional Indian Parrot) -->
+                    <path d="M36 44 Q48 50 60 44" stroke="#F43F5E" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M37 46.5 Q48 52 59 46.5" stroke="#111827" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+                    <!-- 3D Head -->
+                    <circle cx="44" cy="30" r="14" fill="url(#pBody)"/>
+                    <ellipse cx="42" cy="23" rx="6" ry="3.5" fill="#DCFCE7" opacity="0.35"/>
+                    <!-- Curved Ruby 3D Beak -->
+                    <path d="M31 28 C21 28 19 36 25 40 C26 35 30 34 33 34 Z" fill="url(#pBeak)"/>
+                    <path d="M27 34 C24 36 25 39 29 38 C31 37 32 35 31 34 Z" fill="#7F1D1D"/>
+                    <!-- Glossy Eye -->
+                    <circle cx="39" cy="27" r="3" fill="#FFF8EB"/>
+                    <circle cx="38.5" cy="27" r="1.9" fill="#0F172A"/>
+                    <circle cx="37.8" cy="26.2" r="0.7" fill="#FFFFFF"/>
+                    <!-- Golden Claws -->
+                    <path d="M47 96 L46 103 M51 96 L50 103 M55 95 L55 102" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
             <!-- Top Sacred Invocation -->
-            <p class="font-serifGu text-[#F0C75E] font-semibold text-sm sm:text-base tracking-wide mb-4">
+            <p class="font-serifGu text-[#F0C75E] font-semibold text-base sm:text-xl tracking-wider">
                 || શ્રી ગણેશાય નમઃ ||
             </p>
 
             <!-- Royal JR Circular Logo Medallion -->
-            <div class="jr-medallion mx-auto w-[112px] sm:w-[128px] mb-5">
+            <div class="jr-medallion mx-auto w-[132px] sm:w-[152px] my-4">
                 <img src="./public/jrlogo.jpg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/jrlogo.jpg';}"
                     alt="JR Wedding Monogram">
             </div>
 
-            <p class="font-serifGu text-[#E6B84C] text-lg sm:text-xl font-semibold mb-1">
-                શુભ વિવાહ
-            </p>
-            <h1 class="font-serifGu text-2xl sm:text-3xl font-bold text-[#FFF8EB] mb-2">
-                ચિ. જીલ <span class="text-[#F0C75E] text-xl mx-1">સંગ</span> ચિ. રીમા
-            </h1>
-            <p class="font-sansGu text-[#FFF7E6]/90 font-medium text-sm sm:text-base mb-7">
-                તા. ૩૧-૦૧-૨૦૨૭, રવિવાર
-            </p>
+            <!-- Couple Names & Date Block -->
+            <div class="space-y-3 my-2">
+                <p class="font-serifGu text-[#E6B84C] text-xl sm:text-2xl font-semibold tracking-wide">
+                    શુભ વિવાહ
+                </p>
+                <h1 class="font-shrikhand text-3xl sm:text-5xl font-normal text-[#FFF8EB] tracking-wide leading-snug drop-shadow">
+                    ચિ. જીલ <span class="font-serifGu text-[#F0C75E] text-xl sm:text-2xl font-bold mx-1.5">સંગ</span> ચિ. રીમા
+                </h1>
+                <p class="font-sansGu text-[#FFF7E6]/90 font-medium text-base sm:text-lg pt-1">
+                    તા. ૩૧-૦૧-૨૦૨૭, રવિવાર
+                </p>
+            </div>
 
             <!-- Interactive Open Button -->
-            <button id="open-kankotri-btn"
-                class="group relative inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C59B27] text-[#4A0810] font-serifGu font-bold text-base sm:text-lg shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
-                <span>કંકોત્રી ખોલો</span>
-                <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                    stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-            </button>
+            <div class="my-4">
+                <button id="open-kankotri-btn"
+                    class="group relative inline-flex items-center justify-center gap-3.5 px-10 py-4 sm:px-12 sm:py-5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C59B27] text-[#4A0810] font-serifGu font-bold text-lg sm:text-xl shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <span>કંકોત્રી ખોલો</span>
+                    <svg class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1" fill="none"
+                        stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </button>
+            </div>
 
-            <p class="mt-4 text-xs text-[#FFF7E6]/75 font-sansGu font-medium">
+            <p class="text-xs sm:text-sm text-[#FFF7E6]/80 font-sansGu font-medium">
                 ચૌધરી પરિવાર (ખેરાડી) આપનું હાર્દિક સ્વાગત કરે છે
             </p>
         </div>
@@ -492,7 +572,7 @@
                             class="inline-block text-xs font-serifGu uppercase tracking-wider px-3 py-1 rounded-full bg-[#D4AF37]/15 text-[#F0C75E] border border-[#D4AF37]/35 font-semibold mb-2">
                             વરરાજા
                         </span>
-                        <h2 class="font-serifGu text-3xl sm:text-4xl font-bold text-[#F0C75E] mb-2">
+                        <h2 class="font-shrikhand text-3xl sm:text-4xl font-normal text-[#F0C75E] mb-2 tracking-wide">
                             ચિ. જીલ
                         </h2>
                         <p class="font-sansGu text-sm sm:text-base text-[#FFF7E6] leading-relaxed">
@@ -514,7 +594,7 @@
                             class="inline-block text-xs font-serifGu uppercase tracking-wider px-3 py-1 rounded-full bg-[#1B4D3E]/60 text-[#A7F3D0] border border-[#34D399]/35 font-semibold mb-2">
                             કન્યા
                         </span>
-                        <h2 class="font-serifGu text-3xl sm:text-4xl font-bold text-[#F0C75E] mb-2">
+                        <h2 class="font-shrikhand text-3xl sm:text-4xl font-normal text-[#F0C75E] mb-2 tracking-wide">
                             ચિ. રીમા
                         </h2>
                         <p class="font-sansGu text-sm sm:text-base text-[#FFF7E6] leading-relaxed">
