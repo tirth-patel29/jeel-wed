@@ -227,15 +227,43 @@
             animation: diyaGlow 2.8s ease-in-out infinite;
         }
 
-        /* 3D Royal Peacock Gentle Float */
-        @keyframes peacockFloat {
-            0%, 100% { transform: translate(-50%, 0px) scale(1); }
-            50% { transform: translate(-50%, -5px) scale(1.02); }
+        /* Animated Royal "કંકોત્રી ખોલો" Button */
+        @keyframes btnRoyalPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(212, 175, 55, 0.45);
+            }
+            50% {
+                transform: scale(1.045);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 32px rgba(243, 229, 171, 0.75);
+            }
         }
-        .peacock-3d {
-            animation: peacockFloat 3.8s ease-in-out infinite;
-            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.58));
-            transform-origin: bottom center;
+        @keyframes btnShimmerSweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            55%, 100% { transform: translateX(240%) skewX(-22deg); }
+        }
+        @keyframes arrowNudge {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+        .btn-kankotri-animated {
+            position: relative;
+            overflow: hidden;
+            animation: btnRoyalPulse 2.4s ease-in-out infinite;
+        }
+        .btn-kankotri-animated::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            animation: btnShimmerSweep 2.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .btn-kankotri-arrow {
+            animation: arrowNudge 1.5s ease-in-out infinite;
         }
 
         /* Floating Heart Emojis around Ashirwad Button */
@@ -344,7 +372,7 @@
     <!-- ===================================================================== -->
     <!-- ROYAL ENTRANCE OVERLAY ("કંકોત્રી ખોલો / Open Invitation")             -->
     <!-- ===================================================================== -->
-    <div id="kankotri-curtain" class="fixed inset-0 z-50 flex items-center justify-center px-4 pt-14 pb-4">
+    <div id="kankotri-curtain" class="fixed inset-0 z-50 flex items-center justify-center px-4">
         <!-- Decorative Background Mandala -->
         <div class="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none overflow-hidden">
             <svg class="w-[520px] h-[520px] mandala-spin text-gold" viewBox="0 0 200 200" fill="none"
@@ -357,90 +385,7 @@
             </svg>
         </div>
 
-        <div class="royal-grain-card relative max-w-lg sm:max-w-xl w-full min-h-[70vh] sm:min-h-[74vh] flex flex-col items-center justify-between text-center rounded-3xl px-7 pt-14 pb-10 sm:px-12 sm:pt-16 sm:pb-12">
-            <!-- 3D Shaded Royal Peacock (મોર) Perched Above the Box -->
-            <div class="peacock-3d pointer-events-none absolute -top-16 sm:-top-20 left-1/2 w-32 h-28 sm:w-40 sm:h-32 z-20" aria-hidden="true">
-                <svg viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                    <defs>
-                        <radialGradient id="pkFan" cx="50%" cy="85%" r="80%">
-                            <stop offset="0%" stop-color="#10B981"/>
-                            <stop offset="55%" stop-color="#047857"/>
-                            <stop offset="100%" stop-color="#064E3B"/>
-                        </radialGradient>
-                        <radialGradient id="pkNeck" cx="35%" cy="30%" r="72%">
-                            <stop offset="0%" stop-color="#38BDF8"/>
-                            <stop offset="45%" stop-color="#1D4ED8"/>
-                            <stop offset="85%" stop-color="#1E3A8A"/>
-                            <stop offset="100%" stop-color="#0F172A"/>
-                        </radialGradient>
-                        <radialGradient id="pkWing" cx="32%" cy="28%" r="75%">
-                            <stop offset="0%" stop-color="#34D399"/>
-                            <stop offset="55%" stop-color="#0D9488"/>
-                            <stop offset="100%" stop-color="#134E4A"/>
-                        </radialGradient>
-                        <radialGradient id="pkEyeGold" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#1E3A8A"/>
-                            <stop offset="42%" stop-color="#38BDF8"/>
-                            <stop offset="72%" stop-color="#FACC15"/>
-                            <stop offset="100%" stop-color="#CA8A04"/>
-                        </radialGradient>
-                        <linearGradient id="pkGold" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#FEF08A"/>
-                            <stop offset="50%" stop-color="#D4AF37"/>
-                            <stop offset="100%" stop-color="#92400E"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Fanned 3D Peacock Tail Plume (મોરપીંછ) -->
-                    <path d="M90 105 C42 98, 16 62, 32 34 C50 10, 130 10, 148 34 C164 62, 138 98, 90 105 Z" fill="url(#pkFan)" stroke="#D4AF37" stroke-width="1.5"/>
-                    <!-- Feather Rays -->
-                    <g stroke="#34D399" stroke-width="1" opacity="0.45">
-                        <line x1="90" y1="98" x2="40" y2="52"/>
-                        <line x1="90" y1="98" x2="58" y2="30"/>
-                        <line x1="90" y1="98" x2="90" y2="20"/>
-                        <line x1="90" y1="98" x2="122" y2="30"/>
-                        <line x1="90" y1="98" x2="140" y2="52"/>
-                    </g>
-                    <!-- Glowing Morpankh Eye-Spots -->
-                    <g>
-                        <ellipse cx="42" cy="54" rx="7.5" ry="9.5" transform="rotate(-35 42 54)" fill="url(#pkEyeGold)"/>
-                        <ellipse cx="62" cy="34" rx="7.5" ry="9.5" transform="rotate(-18 62 34)" fill="url(#pkEyeGold)"/>
-                        <ellipse cx="90" cy="26" rx="8" ry="10" fill="url(#pkEyeGold)"/>
-                        <ellipse cx="118" cy="34" rx="7.5" ry="9.5" transform="rotate(18 118 34)" fill="url(#pkEyeGold)"/>
-                        <ellipse cx="138" cy="54" rx="7.5" ry="9.5" transform="rotate(35 138 54)" fill="url(#pkEyeGold)"/>
-                    </g>
-
-                    <!-- Royal 3D Peacock Body & Curved Neck -->
-                    <path d="M74 114 C64 102, 66 84, 78 72 C84 65, 84 54, 79 47 C76 41, 82 33, 90 34 C98 35, 101 43, 97 50 C94 56, 98 66, 106 76 C116 88, 114 106, 102 114 Z" fill="url(#pkNeck)"/>
-                    <!-- Specular 3D Chest Highlight -->
-                    <ellipse cx="86" cy="88" rx="6.5" ry="14" transform="rotate(-8 86 88)" fill="#BAE6FD" opacity="0.32"/>
-
-                    <!-- Layered 3D Teal/Gold Wing -->
-                    <path d="M96 76 C114 78, 122 96, 110 112 C98 110, 90 96, 96 76 Z" fill="url(#pkWing)" stroke="#D4AF37" stroke-width="1"/>
-                    <path d="M100 84 Q110 92 108 104" stroke="#A7F3D0" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
-
-                    <!-- Golden Crown Crest (કલગી) -->
-                    <g stroke="url(#pkGold)" stroke-width="1.5" stroke-linecap="round">
-                        <line x1="87" y1="34" x2="82" y2="21"/>
-                        <line x1="90" y1="33" x2="90" y2="18"/>
-                        <line x1="93" y1="34" x2="98" y2="21"/>
-                    </g>
-                    <circle cx="82" cy="20" r="2.2" fill="#FEF08A"/>
-                    <circle cx="90" cy="17" r="2.5" fill="#FEF08A"/>
-                    <circle cx="98" cy="20" r="2.2" fill="#FEF08A"/>
-
-                    <!-- Glossy Eye & Golden Beak -->
-                    <circle cx="85" cy="41" r="2.4" fill="#FFF8EB"/>
-                    <circle cx="84.5" cy="41" r="1.4" fill="#0F172A"/>
-                    <circle cx="84" cy="40.4" r="0.5" fill="#FFFFFF"/>
-                    <path d="M79 42 L70 45 L79 47 Z" fill="url(#pkGold)"/>
-
-                    <!-- Golden Perch Bar & Claws Resting on Top Box Edge -->
-                    <path d="M56 118 Q90 112 124 118" stroke="url(#pkGold)" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M84 113 L83 118 M94 113 L95 118" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-            </div>
-
+        <div class="royal-grain-card relative max-w-lg sm:max-w-xl w-full min-h-[70vh] sm:min-h-[74vh] flex flex-col items-center justify-between text-center rounded-3xl px-7 py-11 sm:px-12 sm:py-14">
             <!-- Top Sacred Invocation -->
             <p class="font-serifGu text-[#F0C75E] font-semibold text-base sm:text-xl tracking-wider">
                 || શ્રી ગણેશાય નમઃ ||
@@ -468,9 +413,9 @@
             <!-- Interactive Open Button -->
             <div class="my-4">
                 <button id="open-kankotri-btn"
-                    class="group relative inline-flex items-center justify-center gap-3.5 px-10 py-4 sm:px-12 sm:py-5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C59B27] text-[#4A0810] font-serifGu font-bold text-lg sm:text-xl shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
-                    <span>કંકોત્રી ખોલો</span>
-                    <svg class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1" fill="none"
+                    class="btn-kankotri-animated group relative inline-flex items-center justify-center gap-3.5 px-10 py-4 sm:px-12 sm:py-5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C59B27] text-[#4A0810] font-serifGu font-bold text-lg sm:text-xl active:scale-95 transition-transform duration-200 cursor-pointer">
+                    <span class="relative z-10">કંકોત્રી ખોલો</span>
+                    <svg class="btn-kankotri-arrow relative z-10 w-6 h-6" fill="none"
                         stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
