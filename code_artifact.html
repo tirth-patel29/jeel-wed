@@ -92,6 +92,7 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            transform: translateZ(0);
             pointer-events: none;
         }
 
@@ -112,9 +113,10 @@
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            opacity: 0.10;
-            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' width='128' height='128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 128px 128px;
+            background-repeat: repeat;
+            opacity: 0.055;
             pointer-events: none;
             z-index: 1;
         }
@@ -171,7 +173,8 @@
 
         .reveal.active {
             opacity: 1;
-            transform: translate(0, 0) scale(1);
+            transform: translate3d(0, 0, 0) scale(1);
+            will-change: auto;
         }
 
         /* Expanding Golden Divider Line */
@@ -406,7 +409,7 @@
 
             <!-- Parallax Subtle Temple Arch Background Watermark -->
             <div id="parallax-arch"
-                class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl opacity-[0.06] text-gold transition-transform duration-100 ease-out">
+                class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl opacity-[0.06] text-gold">
                 <svg viewBox="0 0 600 500" fill="currentColor">
                     <path
                         d="M300 20 C240 90, 120 120, 80 220 L80 480 L140 480 L140 260 C140 190, 220 150, 300 100 C380 150, 460 190, 460 260 L460 480 L520 480 L520 220 C480 120, 360 90, 300 20 Z" />
@@ -1089,12 +1092,19 @@
 
             revealElements.forEach(el => revealObserver.observe(el));
 
-            // 3. Subtle Parallax Effect on Temple Arch Watermark
+            // 3. Smooth rAF Parallax Effect on Temple Arch Watermark
             const parallaxArch = document.getElementById('parallax-arch');
+            let scrollTicking = false;
             window.addEventListener('scroll', () => {
-                const scrollY = window.scrollY;
-                if (parallaxArch && scrollY < 1200) {
-                    parallaxArch.style.transform = `translate(-50%, ${scrollY * 0.18}px)`;
+                if (!scrollTicking) {
+                    scrollTicking = true;
+                    requestAnimationFrame(() => {
+                        const scrollY = window.scrollY;
+                        if (parallaxArch && scrollY < 1200) {
+                            parallaxArch.style.transform = `translate3d(-50%, ${scrollY * 0.16}px, 0)`;
+                        }
+                        scrollTicking = false;
+                    });
                 }
             }, { passive: true });
 
@@ -1141,7 +1151,7 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
 
-            // 5. Floating Glowing Leaves & Petals Canvas Animation (Continuous + Scroll-Triggered)
+            // 5. Floating Glowing Leaves & Petals Canvas Animation (GPU-Friendly Sprite Rendering)
             const canvas = document.getElementById('petal-canvas');
             const ctx = canvas.getContext('2d');
             let width = canvas.width = window.innerWidth;
@@ -1150,14 +1160,32 @@
             window.addEventListener('resize', () => {
                 width = canvas.width = window.innerWidth;
                 height = canvas.height = window.innerHeight;
-            });
+            }, { passive: true });
 
             const petalPalette = [
-                { fill: 'rgba(240, 199, 94, 0.65)', glow: 'rgba(240, 199, 94, 0.85)' },  // Glowing Gold Leaf
-                { fill: 'rgba(245, 158, 11, 0.55)', glow: 'rgba(251, 191, 36, 0.75)' },  // Marigold Saffron
-                { fill: 'rgba(225, 75, 100, 0.48)', glow: 'rgba(244, 114, 182, 0.65)' }, // Rose Petal
-                { fill: 'rgba(252, 227, 138, 0.60)', glow: 'rgba(252, 227, 138, 0.85)' } // Champagne Gold
+                { fill: 'rgba(240, 199, 94, 0.70)', glow: 'rgba(240, 199, 94, 0.85)' },  // Glowing Gold Leaf
+                { fill: 'rgba(245, 158, 11, 0.60)', glow: 'rgba(251, 191, 36, 0.75)' },  // Marigold Saffron
+                { fill: 'rgba(225, 75, 100, 0.52)', glow: 'rgba(244, 114, 182, 0.65)' }, // Rose Petal
+                { fill: 'rgba(252, 227, 138, 0.65)', glow: 'rgba(252, 227, 138, 0.85)' } // Champagne Gold
             ];
+
+            // Pre-render glowing leaf sprites once so 60fps drawImage avoids costly per-frame shadowBlur
+            const petalSprites = petalPalette.map(({ fill, glow }) => {
+                const off = document.createElement('canvas');
+                off.width = 48;
+                off.height = 48;
+                const octx = off.getContext('2d');
+                octx.translate(24, 24);
+                octx.shadowBlur = 9;
+                octx.shadowColor = glow;
+                octx.fillStyle = fill;
+                octx.beginPath();
+                octx.moveTo(0, -13);
+                octx.quadraticCurveTo(9.5, 0, 0, 13);
+                octx.quadraticCurveTo(-9.5, 0, 0, -13);
+                octx.fill();
+                return off;
+            });
 
             class Petal {
                 constructor(burst = false) {
@@ -1166,24 +1194,22 @@
                 reset(burst = false) {
                     this.x = Math.random() * width;
                     this.y = burst ? (Math.random() * height * 0.65) : (-20 - Math.random() * height * 0.35);
-                    this.size = 6 + Math.random() * 7;
-                    this.speedY = (burst ? 1.5 : 0.75) + Math.random() * 1.15;
-                    this.speedX = (Math.random() - 0.5) * 1.1;
+                    this.size = 16 + Math.random() * 14;
+                    this.speedY = (burst ? 1.45 : 0.72) + Math.random() * 1.1;
+                    this.speedX = (Math.random() - 0.5) * 1.05;
                     this.rotation = Math.random() * Math.PI * 2;
-                    this.rotSpeed = (Math.random() - 0.5) * 0.04;
-                    const chosen = petalPalette[Math.floor(Math.random() * petalPalette.length)];
-                    this.color = chosen.fill;
-                    this.glowColor = chosen.glow;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.038;
+                    this.sprite = petalSprites[Math.floor(Math.random() * petalSprites.length)];
                     this.wobble = Math.random() * Math.PI * 2;
                 }
                 update() {
-                    this.wobble += 0.03;
+                    this.wobble += 0.028;
                     this.y += this.speedY;
-                    this.x += this.speedX + Math.sin(this.wobble) * 0.5;
+                    this.x += this.speedX + Math.sin(this.wobble) * 0.45;
                     this.rotation += this.rotSpeed;
 
-                    if (this.y > height + 24) {
-                        if (petals.length > 42) {
+                    if (this.y > height + 26) {
+                        if (petals.length > 34) {
                             const idx = petals.indexOf(this);
                             if (idx > -1) petals.splice(idx, 1);
                         } else {
@@ -1192,41 +1218,36 @@
                     }
                 }
                 draw() {
+                    const half = this.size * 0.5;
                     ctx.save();
                     ctx.translate(this.x, this.y);
                     ctx.rotate(this.rotation);
-                    ctx.shadowBlur = 10;
-                    ctx.shadowColor = this.glowColor;
-                    ctx.fillStyle = this.color;
-                    // Graceful pointed leaf / petal shape
-                    ctx.beginPath();
-                    ctx.moveTo(0, -this.size);
-                    ctx.quadraticCurveTo(this.size * 0.72, 0, 0, this.size);
-                    ctx.quadraticCurveTo(-this.size * 0.72, 0, 0, -this.size);
-                    ctx.fill();
+                    ctx.drawImage(this.sprite, -half, -half, this.size, this.size);
                     ctx.restore();
                 }
             }
 
-            const petals = Array.from({ length: 40 }, () => {
+            const petals = Array.from({ length: 32 }, () => {
                 const p = new Petal(false);
                 p.y = Math.random() * height;
                 return p;
             });
 
-            function triggerPetalBurst(count = 30) {
+            function triggerPetalBurst(count = 28) {
                 for (let i = 0; i < count; i++) {
-                    petals.push(new Petal(true));
+                    if (petals.length < 70) {
+                        petals.push(new Petal(true));
+                    }
                 }
             }
 
-            // Spawn extra glowing leaves continuously while scrolling
+            // Spawn extra glowing leaves gently while scrolling without bogging down FPS
             let lastScrollPetalTime = 0;
             window.addEventListener('scroll', () => {
                 const now = Date.now();
-                if (now - lastScrollPetalTime > 120 && petals.length < 75) {
+                if (now - lastScrollPetalTime > 180 && petals.length < 52) {
                     lastScrollPetalTime = now;
-                    for (let i = 0; i < 3; i++) {
+                    for (let i = 0; i < 2; i++) {
                         const p = new Petal(false);
                         p.y = Math.random() * height * 0.35;
                         petals.push(p);
